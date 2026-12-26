@@ -1,21 +1,16 @@
 # Shadcn Vue Admin
 
 [![code style](https://antfu.me/badge-code-style.svg)](https://github.com/antfu/eslint-config)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Whbbit1999/shadcn-vue-admin/blob/main/LICENSE)
 [![Vue 3.5+](https://img.shields.io/badge/Vue-3.5+-brightgreen.svg?logo=vue.js)](https://vuejs.org/)
 [![Vite](https://img.shields.io/badge/Vite-8+-4f30e8.svg?logo=vite)](https://vitejs.dev/)
 [![pnpm 11](https://img.shields.io/badge/pnpm-11-orange.svg?logo=pnpm)](https://pnpm.io/)
 [![TypeScript 6.0+](https://img.shields.io/badge/TypeScript-6.0+-blue.svg?logo=typescript)](https://www.typescriptlang.org/)
-[![AtomGit Stars](https://atomgit.com/Whbbit1999/shadcn-vue-admin/star/badge.svg)](https://atomgit.com/Whbbit1999/shadcn-vue-admin)
 
 [English](./README.md) | 简体中文
 
 基于 **shadcn-vue**、**Vue 3** 和 **Vite** 构建的前端 UI 模板，整合常用布局、组件与页面示例，方便按需定制和扩展。
 本项目基于 [shadcn-admin](https://github.com/satnaing/shadcn-admin) 适配 Vue 实现。
 
-[在线演示](https://shadcn-vue-admin.netlify.app/) · [AtomGit 仓库（国内访问更快，同步更新）](https://atomgit.com/Whbbit1999/shadcn-vue-admin)
-
-![cover](.github/assets/shadcn-vue-admin.png)
 
 > 本仓库提供前端示例。登录采用模拟逻辑，任务列表等页面使用本地示例数据。用于生产环境前，需要接入自己的认证和业务 API。
 
@@ -59,31 +54,13 @@
 
 ### 安装步骤
 
-1. 克隆仓库到本地
-
-   ```bash
-   git clone https://github.com/Whbbit1999/shadcn-vue-admin.git
-   ```
-
-   中国大陆地区推荐使用 [AtomGit](https://atomgit.com/Whbbit1999/shadcn-vue-admin) 镜像拉取（访问更快，与主仓库同步更新）：
-
-   ```bash
-   git clone https://atomgit.com/Whbbit1999/shadcn-vue-admin.git
-   ```
-
-2. 进入项目目录
-
-   ```bash
-   cd shadcn-vue-admin
-   ```
-
-3. 安装依赖
+1. 安装依赖
 
    ```bash
    pnpm install
    ```
 
-4. 启动开发服务器
+2. 启动开发服务器
 
    ```bash
    pnpm dev
@@ -185,12 +162,3 @@ router.replace('/errors/404')
 
 共享 ofetch 客户端位于 `src/lib/api-client.ts`，API 示例位于 `src/services/api/`。任务页面目前使用 `src/pages/tasks/data/tasks.json`，尚未接入任务 API 示例。
 
-## 📄 许可证
-
-本项目采用 **MIT 许可证**，详情请参阅 [LICENSE](https://github.com/Whbbit1999/shadcn-vue-admin/blob/main/LICENSE) 文件。
-
-## 🤝 致谢
-
-- **开发者**：[Whbbit1999](https://github.com/Whbbit1999)
-- **原始设计**：[shadcn-admin](https://github.com/satnaing/shadcn-admin)
-- **核心依赖**：shadcn-vue、Vue.js、Vite、Tailwind CSS

@@ -142,13 +142,6 @@
       }
     }
   },
-  "commandMenu": {
-    "placeholder": "输入命令或搜索菜单...",
-    "noResults": "未找到匹配的菜单。",
-    "noResultsDescription": "请尝试其他关键词或检查拼写。",
-    "pages": "页面导航",
-    "theme": "主题模式"
-  },
   "table": {
     "noResults": "暂无匹配结果。",
     "noResultsDescription": "请尝试其他搜索关键词或检查拼写。",
@@ -784,9 +777,6 @@
   "register": "注册",
   "forgotPasswordPage": {
     "continue": "下一步"
-  },
-  "homePage": {
-    "searchKeyWords": "搜索菜单"
   },
   "system": {
     "common": {

@@ -1,21 +1,16 @@
 # Shadcn Vue Admin
 
 [![code style](https://antfu.me/badge-code-style.svg)](https://github.com/antfu/eslint-config)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Whbbit1999/shadcn-vue-admin/blob/main/LICENSE)
 [![Vue 3.5+](https://img.shields.io/badge/Vue-3.5+-brightgreen.svg?logo=vue.js)](https://vuejs.org/)
 [![Vite](https://img.shields.io/badge/Vite-8+-4f30e8.svg?logo=vite)](https://vitejs.dev/)
 [![pnpm 11](https://img.shields.io/badge/pnpm-11-orange.svg?logo=pnpm)](https://pnpm.io/)
 [![TypeScript 6.0+](https://img.shields.io/badge/TypeScript-6.0+-blue.svg?logo=typescript)](https://www.typescriptlang.org/)
-[![AtomGit Stars](https://atomgit.com/Whbbit1999/shadcn-vue-admin/star/badge.svg)](https://atomgit.com/Whbbit1999/shadcn-vue-admin)
 
 [简体中文](./README-CN.md) | English
 
 A frontend UI template built with **shadcn-vue**, **Vue 3** and **Vite**, bringing together common layouts, components and example pages that you can customize and extend.
 Adapted from [shadcn-admin](https://github.com/satnaing/shadcn-admin) for Vue.
 
-[Live Demo](https://shadcn-vue-admin.netlify.app/) · [AtomGit Mirror](https://atomgit.com/Whbbit1999/shadcn-vue-admin)
-
-![cover](.github/assets/shadcn-vue-admin.png)
 
 > This repository provides frontend examples. Login is mocked, and pages such as Tasks use local sample data. Connect your own authentication and business APIs before using it in production.
 
@@ -59,31 +54,13 @@ Adapted from [shadcn-admin](https://github.com/satnaing/shadcn-admin) for Vue.
 
 ### Installation
 
-1. Clone the repository
-
-   ```bash
-   git clone https://github.com/Whbbit1999/shadcn-vue-admin.git
-   ```
-
-   For users in mainland China, you can also clone from the synced [AtomGit](https://atomgit.com/Whbbit1999/shadcn-vue-admin) mirror:
-
-   ```bash
-   git clone https://atomgit.com/Whbbit1999/shadcn-vue-admin.git
-   ```
-
-2. Navigate to project directory
-
-   ```bash
-   cd shadcn-vue-admin
-   ```
-
-3. Install dependencies
+1. Install dependencies
 
    ```bash
    pnpm install
    ```
 
-4. Start development server
+2. Start development server
 
    ```bash
    pnpm dev
@@ -180,11 +157,3 @@ When connecting a backend, use `.env.example` as a reference for your local envi
 
 `src/lib/api-client.ts` provides the shared ofetch client, and `src/services/api/` contains API examples. The Tasks page currently uses `src/pages/tasks/data/tasks.json`; the task API examples are not wired into that page.
 
-## 📄 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](https://github.com/Whbbit1999/shadcn-vue-admin/blob/main/LICENSE) file for details.
-
-## 🤝 Credits
-
-- **Developer**: [Whbbit1999](https://github.com/Whbbit1999)
-- **Original Design**: [shadcn-admin](https://github.com/satnaing/shadcn-admin)

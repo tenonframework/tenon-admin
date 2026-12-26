@@ -142,13 +142,6 @@
       }
     }
   },
-  "commandMenu": {
-    "placeholder": "Type a command or search...",
-    "noResults": "No menu found.",
-    "noResultsDescription": "Try searching for a command or check the spelling.",
-    "pages": "Pages",
-    "theme": "Theme"
-  },
   "table": {
     "noResults": "No result found.",
     "noResultsDescription": "Please try a different search term or check the spelling.",
@@ -784,9 +777,6 @@
   "register": "Register",
   "forgotPasswordPage": {
     "continue": "Continue"
-  },
-  "homePage": {
-    "searchKeyWords": "Search Menu"
   },
   "system": {
     "common": {

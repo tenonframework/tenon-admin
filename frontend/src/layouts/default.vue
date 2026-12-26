@@ -7,11 +7,9 @@ import { RouterView } from 'vue-router'
 import type { User } from '@/components/app-sidebar/types'
 
 import AppSidebar from '@/components/app-sidebar/index.vue'
-import CommandMenuPanel from '@/components/command-menu-panel/index.vue'
 import ThemePopover from '@/components/custom-theme/theme-popover.vue'
 import LanguageChange from '@/components/language-change.vue'
 import ToggleTheme from '@/components/toggle-theme.vue'
-import { Separator } from '@/components/ui/separator'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 import { SIDEBAR_COOKIE_NAME } from '@/components/ui/sidebar/utils'
 import UserMenu from '@/components/user-menu.vue'
@@ -41,8 +39,6 @@ const currentUser = computed<User>(() => ({
         :class="asideVariant === 'inset' ? 'md:top-2 md:rounded-t-xl' : ''"
       >
         <SidebarTrigger class="-ml-1" />
-        <Separator orientation="vertical" />
-        <CommandMenuPanel />
         <div class="flex-1" />
         <div class="ml-auto flex items-center space-x-2">
           <LanguageChange />
