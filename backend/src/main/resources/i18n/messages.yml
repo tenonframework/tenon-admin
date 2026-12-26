@@ -1,0 +1,57 @@
+# Backend message bundles for tenon-admin.
+# Keys are shared between zh_CN and en_US; MessageFormat placeholders use {0}, {1}, ...
+zh_CN:
+  common:
+    unauthorized: "未登录或会话已过期"
+    forbidden: "无权限执行该操作"
+    notSelected: "请至少选择一条记录"
+    internalError: "服务器内部错误"
+    notFoundUser: "用户不存在"
+    notFoundRole: "角色不存在"
+    notFoundResource: "资源不存在"
+  auth:
+    usernamePasswordRequired: "用户名和密码不能为空"
+    badCredentials: "用户名或密码错误"
+    userMissing: "用户不存在或已被删除"
+    accountNotFound: "账号不存在！"
+    accountLocked: "帐号已被锁定，禁止登录！"
+  user:
+    usernameRequired: "用户名不能为空"
+    passwordRequired: "密码不能为空"
+    usernameExists: "该用户名[{0}]已存在，请更改用户名"
+    usernameExistsShort: "该用户名[{0}]已存在"
+    idRequired: "用户ID不能为空"
+  role:
+    nameRequired: "角色名不能为空"
+    idRequired: "角色ID不能为空"
+  resource:
+    nameRequired: "资源名称不能为空"
+    idRequired: "资源ID不能为空"
+
+en_US:
+  common:
+    unauthorized: "Authentication required or session expired"
+    forbidden: "You do not have permission to perform this action"
+    notSelected: "Select at least one record"
+    internalError: "Internal server error"
+    notFoundUser: "User not found"
+    notFoundRole: "Role not found"
+    notFoundResource: "Resource not found"
+  auth:
+    usernamePasswordRequired: "Username and password are required"
+    badCredentials: "Invalid username or password"
+    userMissing: "User does not exist or has been deleted"
+    accountNotFound: "Account not found"
+    accountLocked: "Account is locked"
+  user:
+    usernameRequired: "Username is required"
+    passwordRequired: "Password is required"
+    usernameExists: "Username [{0}] already exists, please choose another one"
+    usernameExistsShort: "Username [{0}] already exists"
+    idRequired: "User ID is required"
+  role:
+    nameRequired: "Role name is required"
+    idRequired: "Role ID is required"
+  resource:
+    nameRequired: "Resource name is required"
+    idRequired: "Resource ID is required"

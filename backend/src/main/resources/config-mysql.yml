@@ -1,0 +1,20 @@
+# MySQL profile (same target as default dev profile).
+# Start with: java -Dapp.env=mysql -jar target/tenon-admin-1.0.0-SNAPSHOT-all.jar
+# Import db/schema-mysql.sql into database `tenonadmin` before starting.
+datasource:
+  main:
+    main: true
+    driver: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://127.0.0.1:3306/tenonadmin?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true"
+    username: root
+    password: "12345678"
+    pool-name: tenon-admin-mysql
+    maximum-pool-size: 10
+    minimum-idle: 2
+    mybatis:
+      enabled: true
+      map-underscore-to-camel-case: true
+      mapper-packages:
+        - org.tenonframework.admin.mapper
+      settings:
+        useGeneratedKeys: true

@@ -1,0 +1,20 @@
+# Optional embedded H2 profile for zero-setup local runs.
+# Start with: java -Dapp.env=h2 -jar target/tenon-admin-1.0.0-SNAPSHOT-all.jar
+# Schema is initialized once at startup by H2SchemaInitializer (db/schema-h2.sql).
+datasource:
+  main:
+    main: true
+    driver: org.h2.Driver
+    url: "jdbc:h2:mem:tenon_admin;DB_CLOSE_DELAY=-1"
+    username: sa
+    password: ""
+    pool-name: tenon-admin-h2
+    maximum-pool-size: 10
+    minimum-idle: 2
+    mybatis:
+      enabled: true
+      map-underscore-to-camel-case: true
+      mapper-packages:
+        - org.tenonframework.admin.mapper
+      settings:
+        useGeneratedKeys: true

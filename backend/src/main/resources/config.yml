@@ -1,0 +1,51 @@
+app:
+  name: tenon-admin
+  port: 8080
+  env: dev
+  biz-threads: 50
+  virtual-threads: false
+  shutdown:
+    drain-timeout-seconds: 30
+    force-timeout-seconds: 5
+
+web:
+  cors:
+    enabled: true
+    allowed-origins: ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:5174", "http://127.0.0.1:5174"]
+    allowed-methods: [GET, POST, PUT, DELETE, OPTIONS]
+    allowed-headers: [Content-Type, Authorization, X-Requested-With, Accept-Language]
+    allow-credentials: true
+    max-age: 1800
+    path-patterns: ["/api/**"]
+  i18n:
+    enabled: true
+    default-locale: en-US
+    supported-locales: [zh-CN, en-US]
+    locale-param: lang
+    locale-header: accept-language
+    write-content-language: true
+    fallback-to-default: true
+    resources:
+      - classpath:i18n/messages.yml
+  serialization:
+    dateFormat: 'yyyy-MM-dd HH:mm:ss'
+    timeZone: 'GMT+8'
+    nullStringAsEmpty: true
+  security:
+    shiro:
+      enabled: true
+      session-cookie-name: TENONSESSIONID
+      session-timeout: 1800000
+      filter-chains:
+        /api/auth/login: anon
+        /api/auth/logout: logout
+        /api/**: authc
+
+logging:
+  logger:
+    "root":
+      level: INFO
+  appender:
+    console:
+      enable: true
+      level: INFO

@@ -1,0 +1,20 @@
+# Default local profile: local MySQL database `tenonadmin`.
+# Schema: db/schema-mysql.sql (already imported into tenonadmin).
+# Switch to embedded H2 with: -Dapp.env=h2
+datasource:
+  main:
+    main: true
+    driver: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://127.0.0.1:3306/tenonadmin?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true"
+    username: root
+    password: "12345678"
+    pool-name: tenon-admin-mysql
+    maximum-pool-size: 10
+    minimum-idle: 2
+    mybatis:
+      enabled: true
+      map-underscore-to-camel-case: true
+      mapper-packages:
+        - org.tenonframework.admin.mapper
+      settings:
+        useGeneratedKeys: true
