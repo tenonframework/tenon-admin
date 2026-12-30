@@ -15,7 +15,7 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <maven.compiler.release>17</maven.compiler.release>
-        <tenon.version>1.0.0</tenon.version>
+        <tenon.version>1.1.0</tenon.version>
     </properties>
 
     <dependencies>
@@ -59,7 +59,7 @@
         <dependencies>
             <dependency>
                 <groupId>org.tenonframework</groupId>
-                <artifactId>tenon-parent</artifactId>
+                <artifactId>tenon-dependencies</artifactId>
                 <version>${tenon.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
