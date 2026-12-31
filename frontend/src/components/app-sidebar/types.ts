@@ -30,7 +30,7 @@ export type NavSubItem = BaseNavItem & {
 
 export interface NavGroup {
   title: string
-  items: NavItem[]
+  items: NavSubItem[]
 }
 
 export interface User {

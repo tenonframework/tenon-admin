@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { createApp } from 'vue'
 
 import { useAuthStore } from '../auth'
-import { resolveUserMenuPosition, useSidebarConfigStore } from '../sidebar-config'
+import { resolveLayoutMode, SIDEBAR_CONFIG_STORAGE_KEY, useSidebarConfigStore } from '../sidebar-config'
 import { useThemeStore } from '../theme'
 
 describe('stores', () => {
@@ -56,22 +56,9 @@ describe('stores', () => {
 
     themeStore.setTheme('blue')
     themeStore.setRadius(0.75)
-    themeStore.setContentLayout('full')
 
     expect(themeStore.theme).toBe('blue')
     expect(themeStore.radius).toBe(0.75)
-    expect(themeStore.contentLayout).toBe('full')
-  })
-
-  it.each(['sidebar', 'inset', 'floating'] as const)('updates aside variant to %s independently of navigation mode', (variant) => {
-    const sidebarConfigStore = useSidebarConfigStore()
-
-    expect(sidebarConfigStore.asideVariant).toBe('sidebar')
-    sidebarConfigStore.setNavigationMode('vercel')
-    sidebarConfigStore.setAsideVariant(variant)
-
-    expect(sidebarConfigStore.asideVariant).toBe(variant)
-    expect(sidebarConfigStore.navigationMode).toBe('vercel')
   })
 
   it('updates sidebar navigation mode', () => {
@@ -84,26 +71,24 @@ describe('stores', () => {
     expect(sidebarConfigStore.navigationMode).toBe('vercel')
   })
 
-  it.each(['sidebar', 'header'] as const)('updates user menu position to %s', (position) => {
+  it.each(['two-column', 'horizontal', 'side', 'mixed-vertical', 'mixed-two-column'] as const)('updates layout mode to %s', (mode) => {
     const sidebarConfigStore = useSidebarConfigStore()
 
-    expect(sidebarConfigStore.userMenuPosition).toBe('sidebar')
-
-    sidebarConfigStore.setUserMenuPosition(position)
-
-    expect(sidebarConfigStore.userMenuPosition).toBe(position)
+    expect(sidebarConfigStore.layoutMode).toBe('mixed-vertical')
+    sidebarConfigStore.setLayoutMode(mode)
+    expect(sidebarConfigStore.layoutMode).toBe(mode)
   })
 
-  it.each([null, undefined, '', 'invalid', 123])('resolves invalid user menu position %o to sidebar', (invalid) => {
-    expect(resolveUserMenuPosition(invalid)).toBe('sidebar')
+  it.each([null, undefined, '', 'invalid', 123])('resolves invalid layout mode %o to mixed-vertical', (invalid) => {
+    expect(resolveLayoutMode(invalid)).toBe('mixed-vertical')
   })
 
   it.each([
-    ['{"userMenuPosition":null}', 'sidebar'],
-    ['{"userMenuPosition":"invalid"}', 'sidebar'],
-    ['{"userMenuPosition":"header"}', 'header'],
+    ['{"layoutMode":null}', 'mixed-vertical'],
+    ['{"layoutMode":"invalid"}', 'mixed-vertical'],
+    ['{"layoutMode":"two-column"}', 'two-column'],
   ])('hydrates persisted sidebar config %s as %s', (persisted, expected) => {
-    localStorage.setItem('sidebar-config', persisted)
+    localStorage.setItem(SIDEBAR_CONFIG_STORAGE_KEY, persisted)
 
     const pinia = createPinia()
     pinia.use(piniaPluginPersistedstate)
@@ -112,6 +97,20 @@ describe('stores', () => {
 
     const sidebarConfigStore = useSidebarConfigStore()
 
-    expect(sidebarConfigStore.userMenuPosition).toBe(expected)
+    expect(sidebarConfigStore.layoutMode).toBe(expected)
+  })
+
+  it('resets legacy persisted layout to mixed-vertical', () => {
+    localStorage.setItem('sidebar-config', '{"layoutMode":"side"}')
+
+    const pinia = createPinia()
+    pinia.use(piniaPluginPersistedstate)
+    createApp({}).use(pinia)
+    setActivePinia(pinia)
+
+    const sidebarConfigStore = useSidebarConfigStore()
+
+    expect(sidebarConfigStore.layoutMode).toBe('mixed-vertical')
+    expect(localStorage.getItem('sidebar-config')).toBeNull()
   })
 })

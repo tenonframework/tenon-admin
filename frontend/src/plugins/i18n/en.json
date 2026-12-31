@@ -39,10 +39,8 @@
     "color": "Color",
     "radius": "Radius",
     "colorMode": "Color Mode",
-    "contentLayout": "Content Layout",
-    "asideVariant": "Aside Variant",
-    "menuStyle": "Menu Style",
-    "userMenuPosition": "User Menu",
+    "menuStyle": "Menu Layout",
+    "menuLayout": "Menu Layout",
     "modes": {
       "light": "Light",
       "dark": "Dark",
@@ -58,25 +56,37 @@
       "yellow": "Yellow",
       "violet": "Violet"
     },
-    "layouts": {
-      "full": "Full",
-      "centered": "Centered"
-    },
-    "asideVariants": {
-      "sidebar": "Sidebar",
-      "inset": "Inset",
-      "floating": "Floating"
-    },
     "menuStyles": {
       "collapsible": "Collapsible",
       "collapsibleDescription": "Traditional collapsible menu",
       "vercel": "Vercel Style",
       "vercelDescription": "Click to navigate to the next level"
     },
-    "userMenuPositions": {
-      "header": "Header",
-      "sidebar": "Sidebar"
-    }
+    "menuLayouts": {
+      "twoColumn": "Two-Column Menu",
+      "twoColumnDescription": "Icon rail with a second-level menu column",
+      "horizontal": "Horizontal",
+      "horizontalDescription": "Top navigation bar with dropdown menus",
+      "side": "Side Navigation",
+      "sideDescription": "Compact icon rail that expands on demand",
+      "mixedVertical": "Mixed Vertical",
+      "mixedVerticalDescription": "Top navigation bar with a vertical submenu sidebar",
+      "mixedTwoColumn": "Mixed Two-Column",
+      "mixedTwoColumnDescription": "Top navigation bar with a two-column sidebar",
+      "brand": "Tenon Admin",
+      "toggleMenu": "Toggle menu"
+    },
+    "pageTabs": "Page Tabs",
+    "pageTabsDescription": "Show opened pages in a tab bar above the content"
+  },
+  "pageTabs": {
+    "list": "Opened pages",
+    "refresh": "Refresh",
+    "close": "Close tab",
+    "closeLeft": "Close tabs to the left",
+    "closeRight": "Close tabs to the right",
+    "closeOthers": "Close other tabs",
+    "closeAll": "Close all tabs"
   },
   "nav": {
     "groups": {
@@ -809,8 +819,6 @@
       "groupTitle": "System Management"
     },
     "users": {
-      "title": "User Management",
-      "description": "Shiro-based user accounts and role assignment",
       "searchPlaceholder": "Search username / nickname / email",
       "create": "Add User",
       "edit": "Edit User",
@@ -845,8 +853,6 @@
       }
     },
     "roles": {
-      "title": "Role Management",
-      "description": "Shiro-based roles and resource authorization",
       "searchPlaceholder": "Search role name / description",
       "create": "Add Role",
       "edit": "Edit Role",
@@ -872,8 +878,6 @@
       "parentHint": "Selecting a parent also selects its children"
     },
     "resources": {
-      "title": "Resource Management",
-      "description": "Menus, button permissions, and Shiro URL filter chains",
       "searchPlaceholder": "Search resource name / permission",
       "allTypes": "All types",
       "selectType": "Select a type",
@@ -887,6 +891,8 @@
       "route": "Frontend Route",
       "sort": "Order",
       "parent": "Parent Node",
+      "parentSearch": "Search parent node...",
+      "parentNoMatch": "No matching parent nodes",
       "icon": "Icon",
       "iconSearch": "Search icon name...",
       "iconNoMatch": "No matching icons",
@@ -899,8 +905,6 @@
       "expandedCount": "Showing {visible} / {total}"
     },
     "info": {
-      "title": "System Information",
-      "description": "Tenon Framework runtime overview",
       "cardDescription": "Backend runtime status",
       "javaVersion": "Java Version",
       "os": "Operating System",

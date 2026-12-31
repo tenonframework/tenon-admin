@@ -26,9 +26,12 @@ import { Button } from '@/components/ui/button'
 import {
   Combobox,
   ComboboxAnchor,
+  ComboboxEmpty,
   ComboboxInput,
+  ComboboxItem,
   ComboboxList,
   ComboboxTrigger,
+  ComboboxViewport,
 } from '@/components/ui/combobox'
 import {
   Dialog,
@@ -108,6 +111,12 @@ function askDelete(row: SysResource) {
 const formOpen = ref(false)
 const editingId = ref<number | null>(null)
 const parentValue = ref('0')
+const parentPickerOpen = ref(false)
+const parentQuery = ref('')
+watch(parentPickerOpen, (open) => {
+  if (!open)
+    parentQuery.value = ''
+})
 const form = reactive({
   name: '',
   type: 'menu',
@@ -393,18 +402,7 @@ onMounted(load)
 </script>
 
 <template>
-  <BasicPage :title="t('system.resources.title')" :description="t('system.resources.description')" sticky>
-    <template #actions>
-      <Button variant="outline" @click="load">
-        <RefreshCwIcon />
-        {{ t('system.common.refresh') }}
-      </Button>
-      <Button v-if="canCreate" @click="openCreate">
-        <PlusIcon />
-        {{ t('system.resources.create') }}
-      </Button>
-    </template>
-
+  <BasicPage>
     <div class="flex items-center gap-2 mb-4">
       <div class="relative w-64">
         <SearchIcon class="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
@@ -437,6 +435,19 @@ onMounted(load)
       <Button variant="ghost" size="sm" @click="collapseAll">
         <ChevronsDownUpIcon />
         {{ t('system.common.collapseAll') }}
+      </Button>
+      <Button v-if="canCreate" @click="openCreate">
+        <PlusIcon />
+        {{ t('system.resources.create') }}
+      </Button>
+      <Button
+        variant="outline"
+        size="icon"
+        :title="t('system.common.refresh')"
+        :aria-label="t('system.common.refresh')"
+        @click="load"
+      >
+        <RefreshCwIcon />
       </Button>
     </div>
 
@@ -560,21 +571,40 @@ onMounted(load)
           </div>
           <div class="grid gap-1.5">
             <Label for="res-parent">{{ t('system.resources.parent') }}</Label>
-            <Select v-model="parentValue">
-              <SelectTrigger id="res-parent" class="w-full">
-                <SelectValue :placeholder="t('system.common.selectParent')">
-                  {{ parentLabel }}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="0">
-                  {{ t('system.common.rootNode') }}
-                </SelectItem>
-                <SelectItem v-for="option in parentOptions" :key="option.value" :value="option.value">
-                  {{ option.label }}
-                </SelectItem>
-              </SelectContent>
-            </Select>
+            <Combobox v-model="parentValue" v-model:open="parentPickerOpen">
+              <ComboboxAnchor class="w-full">
+                <ComboboxTrigger
+                  id="res-parent"
+                  class="flex h-9 w-full items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:shrink-0"
+                >
+                  <span class="truncate">{{ parentLabel }}</span>
+                  <ChevronDownIcon class="ml-auto size-4 opacity-50" />
+                </ComboboxTrigger>
+              </ComboboxAnchor>
+              <ComboboxList class="w-[var(--reka-combobox-trigger-width)] max-w-[320px] p-0">
+                <ComboboxInput
+                  v-model="parentQuery"
+                  :display-value="() => ''"
+                  :placeholder="t('system.resources.parentSearch')"
+                />
+                <ComboboxViewport class="max-h-60 overflow-y-auto p-1">
+                  <ComboboxItem value="0" :text-value="t('system.common.rootNode')">
+                    {{ t('system.common.rootNode') }}
+                  </ComboboxItem>
+                  <ComboboxItem
+                    v-for="option in parentOptions"
+                    :key="option.value"
+                    :value="option.value"
+                    :text-value="option.name"
+                  >
+                    {{ option.label }}
+                  </ComboboxItem>
+                  <ComboboxEmpty class="py-6 text-center text-sm text-muted-foreground">
+                    {{ t('system.resources.parentNoMatch') }}
+                  </ComboboxEmpty>
+                </ComboboxViewport>
+              </ComboboxList>
+            </Combobox>
           </div>
           <div class="grid gap-1.5">
             <Label for="res-sort">{{ t('system.resources.sort') }}</Label>

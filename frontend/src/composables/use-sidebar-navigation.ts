@@ -2,7 +2,7 @@ import { useSessionStorage } from '@vueuse/core'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 
-import type { NavGroup, NavItem, NavSubItem } from '@/components/app-sidebar/types'
+import type { NavGroup, NavSubItem } from '@/components/app-sidebar/types'
 
 /**
  * Composable for managing Vercel-style sidebar menu navigation
@@ -32,7 +32,7 @@ export function useSidebarNavigation(navMain: Readonly<NavGroup[]>) {
 
     // Search in all NavGroups for the first level item
     for (const group of navMain as NavGroup[]) {
-      const found = group.items.find((item: NavItem) => item.title === firstTitle)
+      const found = group.items.find(item => item.title === firstTitle)
       if (found) {
         if (path.length === 1)
           return found
@@ -142,7 +142,7 @@ export function useSidebarNavigation(navMain: Readonly<NavGroup[]>) {
       return currentPath === item.url
     }
     if (item.items) {
-      return item.items.some(subItem => isMenuItemActive(subItem as NavItem))
+      return item.items.some(subItem => isMenuItemActive(subItem))
     }
     return false
   }

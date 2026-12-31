@@ -16,6 +16,8 @@ export default defineConfig({
     VueRouter({
       exclude: RouteGenerateExclude,
       dts: 'src/types/route-map.d.ts',
+      // Explicitly keep current case-insensitive matching; required to silence VUE_ROUTER_B0030.
+      caseSensitive: false,
     }),
     vue(),
     tailwindcss(),
@@ -31,6 +33,39 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
     dedupe: ['vue'],
+  },
+  // Pre-bundle runtime dependencies once at startup so the first page load does not
+  // trigger a second optimize pass followed by a full reload.
+  optimizeDeps: {
+    include: [
+      '@formkit/auto-animate/vue',
+      '@internationalized/date',
+      '@lucide/vue',
+      '@tanstack/vue-form',
+      '@tanstack/vue-query',
+      '@tanstack/vue-table',
+      '@vueuse/core',
+      'class-variance-authority',
+      'cn',
+      'dayjs',
+      'dayjs/locale/en',
+      'dayjs/locale/zh-cn',
+      'dayjs/plugin/relativeTime',
+      'embla-carousel-vue',
+      'nprogress',
+      'ofetch',
+      'pinia',
+      'pinia-plugin-persistedstate',
+      'reka-ui',
+      'vue',
+      'vue-i18n',
+      'vue-router',
+      'vue-sonner',
+      'zod',
+    ],
+  },
+  server: {
+    port: 5174,
   },
 
   test: {

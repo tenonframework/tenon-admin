@@ -39,10 +39,8 @@
     "color": "主题色",
     "radius": "圆角",
     "colorMode": "色彩模式",
-    "contentLayout": "内容布局",
-    "asideVariant": "侧边栏样式",
-    "menuStyle": "菜单风格",
-    "userMenuPosition": "用户菜单位置",
+    "menuStyle": "菜单布局",
+    "menuLayout": "菜单布局",
     "modes": {
       "light": "浅色",
       "dark": "深色",
@@ -58,25 +56,37 @@
       "yellow": "黄色",
       "violet": "紫罗兰"
     },
-    "layouts": {
-      "full": "铺满",
-      "centered": "居中"
-    },
-    "asideVariants": {
-      "sidebar": "默认",
-      "inset": "内嵌",
-      "floating": "悬浮"
-    },
     "menuStyles": {
       "collapsible": "折叠菜单",
       "collapsibleDescription": "传统可展开折叠的多级菜单",
       "vercel": "Vercel 风格",
       "vercelDescription": "点击进入下一级菜单视图"
     },
-    "userMenuPositions": {
-      "header": "顶栏",
-      "sidebar": "侧边栏"
-    }
+    "menuLayouts": {
+      "twoColumn": "双列菜单",
+      "twoColumnDescription": "左侧图标栏加二级菜单列",
+      "horizontal": "水平",
+      "horizontalDescription": "顶部横向导航，下拉展示子菜单",
+      "side": "侧边导航",
+      "sideDescription": "紧凑图标侧栏，按需展开",
+      "mixedVertical": "混合垂直",
+      "mixedVerticalDescription": "顶部横向导航加左侧垂直子菜单",
+      "mixedTwoColumn": "混合双列",
+      "mixedTwoColumnDescription": "顶部横向导航加左侧双列菜单",
+      "brand": "Tenon Admin",
+      "toggleMenu": "切换菜单"
+    },
+    "pageTabs": "标签页",
+    "pageTabsDescription": "在页面上方显示已打开的标签页"
+  },
+  "pageTabs": {
+    "list": "已打开页面",
+    "refresh": "刷新",
+    "close": "关闭标签页",
+    "closeLeft": "关闭左侧标签页",
+    "closeRight": "关闭右侧标签页",
+    "closeOthers": "关闭其它标签页",
+    "closeAll": "关闭全部标签页"
   },
   "nav": {
     "groups": {
@@ -809,8 +819,6 @@
       "groupTitle": "系统管理"
     },
     "users": {
-      "title": "用户管理",
-      "description": "基于 Shiro 的用户账号与角色分配",
       "searchPlaceholder": "搜索用户名 / 昵称 / 邮箱",
       "create": "新增用户",
       "edit": "编辑用户",
@@ -845,8 +853,6 @@
       }
     },
     "roles": {
-      "title": "角色管理",
-      "description": "基于 Shiro 的角色与资源授权",
       "searchPlaceholder": "搜索角色名 / 描述",
       "create": "新增角色",
       "edit": "编辑角色",
@@ -872,8 +878,6 @@
       "parentHint": "勾选父节点将同时选中其子节点"
     },
     "resources": {
-      "title": "资源管理",
-      "description": "菜单、按钮权限与 Shiro URL 过滤链",
       "searchPlaceholder": "搜索资源名 / 权限",
       "allTypes": "全部类型",
       "selectType": "请选择类型",
@@ -887,6 +891,8 @@
       "route": "前端路由",
       "sort": "排序",
       "parent": "父节点名称",
+      "parentSearch": "搜索父节点名称...",
+      "parentNoMatch": "未找到匹配的父节点",
       "icon": "图标",
       "iconSearch": "搜索图标名称或中文...",
       "iconNoMatch": "未找到匹配图标",
@@ -899,8 +905,6 @@
       "expandedCount": "展开 {visible} / {total} 条"
     },
     "info": {
-      "title": "系统信息",
-      "description": "Tenon Framework 运行时概览",
       "cardDescription": "后端运行时状态",
       "javaVersion": "Java 版本",
       "os": "操作系统",

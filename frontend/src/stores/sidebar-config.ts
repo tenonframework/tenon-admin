@@ -1,17 +1,29 @@
 import { defineStore } from 'pinia'
 import { shallowRef } from 'vue'
 
-import type { SidebarProps } from '@/components/ui/sidebar'
-
 export type NavigationMode = 'collapsible' | 'vercel'
-export type UserMenuPosition = 'header' | 'sidebar'
+export type LayoutMode
+  = | 'two-column'
+    | 'horizontal'
+    | 'side'
+    | 'mixed-vertical'
+    | 'mixed-two-column'
 
-export const DEFAULT_USER_MENU_POSITION: UserMenuPosition = 'sidebar'
+export const LAYOUT_MODES: readonly LayoutMode[] = [
+  'two-column',
+  'horizontal',
+  'side',
+  'mixed-vertical',
+  'mixed-two-column',
+]
 
-export function resolveUserMenuPosition(position: unknown): UserMenuPosition {
-  return position === 'header' || position === 'sidebar'
-    ? position
-    : DEFAULT_USER_MENU_POSITION
+export const DEFAULT_LAYOUT_MODE: LayoutMode = 'mixed-vertical'
+export const SIDEBAR_CONFIG_STORAGE_KEY = 'sidebar-config-v2'
+
+export function resolveLayoutMode(mode: unknown): LayoutMode {
+  return LAYOUT_MODES.includes(mode as LayoutMode)
+    ? mode as LayoutMode
+    : DEFAULT_LAYOUT_MODE
 }
 
 /**
@@ -21,36 +33,36 @@ export function resolveUserMenuPosition(position: unknown): UserMenuPosition {
 export const useSidebarConfigStore = defineStore(
   'sidebar-config',
   () => {
-    const navigationMode = shallowRef<NavigationMode>('collapsible')
-    const asideVariant = shallowRef<NonNullable<SidebarProps['variant']>>('sidebar')
-    const userMenuPosition = shallowRef<UserMenuPosition>(DEFAULT_USER_MENU_POSITION)
-
-    function setAsideVariant(variant: NonNullable<SidebarProps['variant']>) {
-      asideVariant.value = variant
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem('sidebar-config')
     }
+    const navigationMode = shallowRef<NavigationMode>('collapsible')
+    const layoutMode = shallowRef<LayoutMode>(DEFAULT_LAYOUT_MODE)
+    const themePopoverOpen = shallowRef(false)
 
     function setNavigationMode(mode: NavigationMode) {
       navigationMode.value = mode
     }
 
-    function setUserMenuPosition(position: UserMenuPosition) {
-      userMenuPosition.value = resolveUserMenuPosition(position)
+    function setLayoutMode(mode: LayoutMode) {
+      layoutMode.value = resolveLayoutMode(mode)
     }
 
     return {
       navigationMode,
       setNavigationMode,
-      asideVariant,
-      setAsideVariant,
-      userMenuPosition,
-      setUserMenuPosition,
+      layoutMode,
+      setLayoutMode,
+      themePopoverOpen,
     }
   },
   {
     persist: {
+      key: SIDEBAR_CONFIG_STORAGE_KEY,
       storage: typeof localStorage !== 'undefined' ? localStorage : undefined,
+      omit: ['themePopoverOpen'],
       afterHydrate(ctx) {
-        ctx.store.userMenuPosition = resolveUserMenuPosition(ctx.store.userMenuPosition)
+        ctx.store.layoutMode = resolveLayoutMode(ctx.store.layoutMode)
       },
     },
   },

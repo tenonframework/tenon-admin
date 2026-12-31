@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue"
 import type { InputGroupVariants } from "."
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 import { inputGroupAddonVariants } from "."
 
 const props = withDefaults(defineProps<{
@@ -18,7 +18,7 @@ function handleInputGroupAddonClick(e: MouseEvent) {
     return
   }
   if (currentTarget && currentTarget?.parentElement) {
-    currentTarget.parentElement?.querySelector("input")?.focus()
+    currentTarget.parentElement?.querySelector<HTMLElement>("input, textarea")?.focus()
   }
 }
 </script>

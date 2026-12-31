@@ -11,7 +11,6 @@
 基于 **shadcn-vue**、**Vue 3** 和 **Vite** 构建的前端 UI 模板，整合常用布局、组件与页面示例，方便按需定制和扩展。
 本项目基于 [shadcn-admin](https://github.com/satnaing/shadcn-admin) 适配 Vue 实现。
 
-
 > 本仓库提供前端示例。登录采用模拟逻辑，任务列表等页面使用本地示例数据。用于生产环境前，需要接入自己的认证和业务 API。
 
 ## ✨ 核心特性
@@ -161,4 +160,3 @@ router.replace('/errors/404')
 - `VITE_SERVER_API_TIMEOUT`：请求超时时间，单位为毫秒，默认为 `5000`。
 
 共享 ofetch 客户端位于 `src/lib/api-client.ts`，API 示例位于 `src/services/api/`。任务页面目前使用 `src/pages/tasks/data/tasks.json`，尚未接入任务 API 示例。
-

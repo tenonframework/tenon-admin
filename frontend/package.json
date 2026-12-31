@@ -1,16 +1,16 @@
 {
-  "name": "shadcn-vue-admin",
+  "name": "tenon-admin",
   "type": "module",
   "version": "3.2.1",
   "private": false,
   "packageManager": "pnpm@11.28.11",
-  "description": "Admin Dashboard UI crafted with Shadcn-vue, Vue3 and Vite. Built with responsiveness and accessibility in mind.",
-  "author": "Whbbit1999",
+  "description": "tenonframework + Shiro permission management",
+  "author": "Tang",
   "license": "MIT",
-  "homepage": "https://shadcn-vue-admin.netlify.app/",
+  "homepage": "https://github.com/tenonframework/tenon-admin",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Whbbit1999/shadcn-vue-admin"
+    "url": "https://github.com/tenonframework/tenon-admin"
   },
   "keywords": [
     "vue",
@@ -49,7 +49,7 @@
     "@formkit/auto-animate": "^0.10.3",
     "@iconify/vue": "^5.0.6",
     "@internationalized/date": "^3.12.4",
-    "@lucide/vue": "^1.91.0",
+    "@lucide/vue": "^1.94.0",
     "@tanstack/vue-form": "^1.33.6",
     "@tanstack/vue-query": "^5.108.7",
     "@tanstack/vue-table": "^9.3.1",
@@ -68,8 +68,10 @@
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
     "reka-ui": "^2.12.0",
+    "shiki": "^4.8.3",
     "universal-cookie": "^8.1.2",
     "vaul-vue": "^0.4.1",
+    "vee-validate": "^4.15.1",
     "vue": "^3.5.47",
     "vue-i18n": "^11.5.0",
     "vue-input-otp": "^0.4.0",

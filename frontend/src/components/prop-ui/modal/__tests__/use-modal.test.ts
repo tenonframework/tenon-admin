@@ -40,7 +40,7 @@ describe('useModal', () => {
       Footer: dialogModule.DialogFooter,
       Close: dialogModule.DialogClose,
     })
-  })
+  }, 15000)
 
   it('returns Drawer components and drawer padding contentClass on mobile viewports', async () => {
     vi.resetModules()

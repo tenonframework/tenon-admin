@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { WithClassAsProps } from "./interface"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 import { useCarousel } from "./useCarousel"
 
 defineOptions({
@@ -9,7 +9,7 @@ defineOptions({
 
 const props = defineProps<WithClassAsProps>()
 
-const { orientation } = useCarousel()
+const { carouselRef, orientation } = useCarousel()
 </script>
 
 <template>

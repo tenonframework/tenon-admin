@@ -2,8 +2,8 @@
 import type { PrimitiveProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import type { ItemVariants } from "."
+import { cn } from "cn"
 import { Primitive } from "reka-ui"
-import { cn } from "@/lib/utils"
 import { itemVariants } from "."
 
 const props = withDefaults(defineProps<PrimitiveProps & {
@@ -18,6 +18,8 @@ const props = withDefaults(defineProps<PrimitiveProps & {
 <template>
   <Primitive
     data-slot="item"
+    :data-variant="variant"
+    :data-size="size"
     :as="as"
     :as-child="asChild"
     :class="cn(itemVariants({ variant, size }), props.class)"

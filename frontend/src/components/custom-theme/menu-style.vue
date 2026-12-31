@@ -1,77 +1,86 @@
 <script setup lang="ts">
-import type { Component } from 'vue'
-
 import { useColorMode } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 
-import type { NavigationMode } from '@/stores/sidebar-config'
+import type { LayoutMode } from '@/stores/sidebar-config'
 
 import { useSidebarConfigStore } from '@/stores/sidebar-config'
 
-import MenuCollapsibleSvg from './previews/menu-collapsible-svg.vue'
-import MenuVercelSvg from './previews/menu-vercel-svg.vue'
+import MenuLayoutPreview from './previews/menu-layout-preview.vue'
 
 const sidebarConfigStore = useSidebarConfigStore()
-const { navigationMode } = storeToRefs(sidebarConfigStore)
+const { layoutMode } = storeToRefs(sidebarConfigStore)
 const mode = useColorMode()
 const { t } = useI18n()
 
-const menuStyles: Array<{
-  value: NavigationMode
+const menuLayouts: Array<{
+  value: LayoutMode
   labelKey: string
   descriptionKey: string
-  preview: Component
 }> = [
   {
-    value: 'collapsible',
-    labelKey: 'theme.menuStyles.collapsible',
-    descriptionKey: 'theme.menuStyles.collapsibleDescription',
-    preview: MenuCollapsibleSvg,
+    value: 'two-column',
+    labelKey: 'theme.menuLayouts.twoColumn',
+    descriptionKey: 'theme.menuLayouts.twoColumnDescription',
   },
   {
-    value: 'vercel',
-    labelKey: 'theme.menuStyles.vercel',
-    descriptionKey: 'theme.menuStyles.vercelDescription',
-    preview: MenuVercelSvg,
+    value: 'horizontal',
+    labelKey: 'theme.menuLayouts.horizontal',
+    descriptionKey: 'theme.menuLayouts.horizontalDescription',
+  },
+  {
+    value: 'side',
+    labelKey: 'theme.menuLayouts.side',
+    descriptionKey: 'theme.menuLayouts.sideDescription',
+  },
+  {
+    value: 'mixed-vertical',
+    labelKey: 'theme.menuLayouts.mixedVertical',
+    descriptionKey: 'theme.menuLayouts.mixedVerticalDescription',
+  },
+  {
+    value: 'mixed-two-column',
+    labelKey: 'theme.menuLayouts.mixedTwoColumn',
+    descriptionKey: 'theme.menuLayouts.mixedTwoColumnDescription',
   },
 ]
 
-function handleMenuStyleChange(style: NavigationMode) {
-  sidebarConfigStore.setNavigationMode(style)
+function handleLayoutChange(layout: LayoutMode) {
+  sidebarConfigStore.setLayoutMode(layout)
 }
 </script>
 
 <template>
   <div class="space-y-1.5 pt-6">
-    <div id="menu-style-label" class="text-xs font-medium">
-      {{ t('theme.menuStyle') }}
+    <div id="menu-layout-label" class="text-xs font-medium">
+      {{ t('theme.menuLayout') }}
     </div>
-    <div role="group" aria-labelledby="menu-style-label" class="grid grid-cols-2 gap-2.5 py-1.5">
+    <div role="group" aria-labelledby="menu-layout-label" class="grid grid-cols-3 gap-2 py-1.5">
       <button
-        v-for="style in menuStyles"
-        :key="style.value"
+        v-for="layout in menuLayouts"
+        :key="layout.value"
         type="button"
         class="group flex flex-col items-center gap-1.5 text-left cursor-pointer focus-visible:outline-none"
-        :aria-pressed="navigationMode === style.value"
-        :title="t(style.descriptionKey)"
-        @click="handleMenuStyleChange(style.value)"
+        :aria-pressed="layoutMode === layout.value"
+        :title="t(layout.descriptionKey)"
+        @click="handleLayoutChange(layout.value)"
       >
         <div
-          class="w-full p-1 rounded-[14px] border-2 transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring"
-          :class="navigationMode === style.value ? 'border-primary' : 'border-muted hover:border-accent-foreground/30'"
+          class="w-full p-0.5 rounded-[10px] border-2 transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring"
+          :class="layoutMode === layout.value ? 'border-primary' : 'border-muted hover:border-accent-foreground/30'"
         >
-          <component
-            :is="style.preview"
+          <MenuLayoutPreview
+            :mode="layout.value"
             :theme="mode"
             class="block w-full h-auto"
           />
         </div>
         <span
-          class="text-xs transition-colors"
-          :class="navigationMode === style.value ? 'font-medium text-foreground' : 'text-muted-foreground group-hover:text-foreground'"
+          class="text-[11px] leading-tight text-center transition-colors"
+          :class="layoutMode === layout.value ? 'font-medium text-foreground' : 'text-muted-foreground group-hover:text-foreground'"
         >
-          {{ t(style.labelKey) }}
+          {{ t(layout.labelKey) }}
         </span>
       </button>
     </div>

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 import type { RangeCalendarGridHeadProps } from "reka-ui"
 import { RangeCalendarGridHead } from "reka-ui"
 

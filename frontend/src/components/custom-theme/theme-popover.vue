@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { PaintbrushIcon } from '@lucide/vue'
+import { storeToRefs } from 'pinia'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -7,19 +8,20 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover'
+import { useSidebarConfigStore } from '@/stores/sidebar-config'
 
-import AsideVariant from './aside-variant.vue'
-import ContentLayout from './content-layout.vue'
 import CustomColor from './custom-color.vue'
 import CustomRadius from './custom-radius.vue'
 import CustomThemeTitle from './custom-theme-title.vue'
 import MenuStyle from './menu-style.vue'
 import ToggleColorMode from './toggle-color-mode.vue'
-import UserMenuPosition from './user-menu-position.vue'
+import TogglePageTabs from './toggle-page-tabs.vue'
+
+const { themePopoverOpen } = storeToRefs(useSidebarConfigStore())
 </script>
 
 <template>
-  <Popover>
+  <Popover v-model:open="themePopoverOpen">
     <PopoverTrigger as-child>
       <Button
         variant="outline"
@@ -36,10 +38,8 @@ import UserMenuPosition from './user-menu-position.vue'
       <CustomColor />
       <CustomRadius />
       <ToggleColorMode />
-      <ContentLayout />
-      <AsideVariant />
       <MenuStyle />
-      <UserMenuPosition />
+      <TogglePageTabs />
     </PopoverContent>
   </Popover>
 </template>

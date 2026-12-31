@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 import type { CalendarGridBodyProps } from "reka-ui"
 import { CalendarGridBody } from "reka-ui"
 

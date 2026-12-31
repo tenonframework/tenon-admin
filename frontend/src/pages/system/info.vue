@@ -36,7 +36,7 @@ onMounted(load)
 </script>
 
 <template>
-  <BasicPage :title="t('system.info.title')" :description="t('system.info.description')" sticky>
+  <BasicPage>
     <Card v-if="info" class="max-w-xl">
       <CardHeader>
         <CardTitle>{{ info.framework }}</CardTitle>

@@ -11,7 +11,6 @@
 A frontend UI template built with **shadcn-vue**, **Vue 3** and **Vite**, bringing together common layouts, components and example pages that you can customize and extend.
 Adapted from [shadcn-admin](https://github.com/satnaing/shadcn-admin) for Vue.
 
-
 > This repository provides frontend examples. Login is mocked, and pages such as Tasks use local sample data. Connect your own authentication and business APIs before using it in production.
 
 ## ✨ Key Features
@@ -156,4 +155,3 @@ When connecting a backend, use `.env.example` as a reference for your local envi
 - `VITE_SERVER_API_TIMEOUT`: request timeout in milliseconds (defaults to `5000`).
 
 `src/lib/api-client.ts` provides the shared ofetch client, and `src/services/api/` contains API examples. The Tasks page currently uses `src/pages/tasks/data/tasks.json`; the task API examples are not wired into that page.
-

@@ -201,18 +201,7 @@ onMounted(load)
 </script>
 
 <template>
-  <BasicPage :title="t('system.users.title')" :description="t('system.users.description')" sticky>
-    <template #actions>
-      <Button variant="outline" @click="load">
-        <RefreshCwIcon />
-        {{ t('system.common.refresh') }}
-      </Button>
-      <Button v-if="canCreate" @click="openCreate">
-        <PlusIcon />
-        {{ t('system.users.create') }}
-      </Button>
-    </template>
-
+  <BasicPage>
     <div class="flex items-center gap-2 mb-4">
       <div class="relative w-64">
         <SearchIcon class="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
@@ -227,6 +216,20 @@ onMounted(load)
       </div>
       <Button variant="secondary" @click="load">
         {{ t('system.common.search') }}
+      </Button>
+      <div class="flex-1" />
+      <Button v-if="canCreate" @click="openCreate">
+        <PlusIcon />
+        {{ t('system.users.create') }}
+      </Button>
+      <Button
+        variant="outline"
+        size="icon"
+        :title="t('system.common.refresh')"
+        :aria-label="t('system.common.refresh')"
+        @click="load"
+      >
+        <RefreshCwIcon />
       </Button>
     </div>
 
