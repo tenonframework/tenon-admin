@@ -39,9 +39,9 @@ it('keeps options focusable while the shared SVG frame loads', async () => {
   trigger.element.focus()
   await trigger.trigger('click')
   await vi.waitFor(() => {
-    expect(content()?.querySelectorAll('button')).toHaveLength(22)
+    expect(content()?.querySelectorAll('button')).toHaveLength(23)
     expect(content()?.querySelectorAll('[data-slot="skeleton"]')).toHaveLength(21)
-    expect(content()?.querySelectorAll('svg')).toHaveLength(0)
+    expect(content()?.querySelectorAll('svg')).toHaveLength(1)
     expect(document.activeElement).toBe(content()?.querySelector('button'))
   })
 

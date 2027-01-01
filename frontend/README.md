@@ -153,5 +153,8 @@ When connecting a backend, use `.env.example` as a reference for your local envi
 - `VITE_SERVER_API_URL`: backend origin.
 - `VITE_SERVER_API_PREFIX`: API path prefix (defaults to `/api`).
 - `VITE_SERVER_API_TIMEOUT`: request timeout in milliseconds (defaults to `5000`).
+- `VITE_SHOW_THEME_CUSTOMIZER`: show the theme customizer button in the header (`true`/`false`, defaults to `true`).
+
+Default appearance is loaded from `public/appearance.json` at startup; browser-local settings in `localStorage` override it. Use **Copy JSON** in the customizer to export the current configuration.
 
 `src/lib/api-client.ts` provides the shared ofetch client, and `src/services/api/` contains API examples. The Tasks page currently uses `src/pages/tasks/data/tasks.json`; the task API examples are not wired into that page.

@@ -1,23 +1,14 @@
 import { defineStore } from 'pinia'
 import { shallowRef } from 'vue'
 
-export type NavigationMode = 'collapsible' | 'vercel'
-export type LayoutMode
-  = | 'two-column'
-    | 'horizontal'
-    | 'side'
-    | 'mixed-vertical'
-    | 'mixed-two-column'
+import type { LayoutMode, NavigationMode } from '@/constants/appearance'
 
-export const LAYOUT_MODES: readonly LayoutMode[] = [
-  'two-column',
-  'horizontal',
-  'side',
-  'mixed-vertical',
-  'mixed-two-column',
-]
+import { getAppearanceConfig } from '@/config/appearance'
+import { DEFAULT_LAYOUT_MODE, LAYOUT_MODES } from '@/constants/appearance'
 
-export const DEFAULT_LAYOUT_MODE: LayoutMode = 'mixed-vertical'
+export type { LayoutMode, NavigationMode }
+export { DEFAULT_LAYOUT_MODE, LAYOUT_MODES }
+
 export const SIDEBAR_CONFIG_STORAGE_KEY = 'sidebar-config-v2'
 
 export function resolveLayoutMode(mode: unknown): LayoutMode {
@@ -36,8 +27,9 @@ export const useSidebarConfigStore = defineStore(
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem('sidebar-config')
     }
-    const navigationMode = shallowRef<NavigationMode>('collapsible')
-    const layoutMode = shallowRef<LayoutMode>(DEFAULT_LAYOUT_MODE)
+    const appearanceConfig = getAppearanceConfig()
+    const navigationMode = shallowRef<NavigationMode>(appearanceConfig.navigationMode)
+    const layoutMode = shallowRef<LayoutMode>(resolveLayoutMode(appearanceConfig.layoutMode))
     const themePopoverOpen = shallowRef(false)
 
     function setNavigationMode(mode: NavigationMode) {

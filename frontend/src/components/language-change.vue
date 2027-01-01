@@ -38,7 +38,6 @@ function handleLocaleChange(val: AcceptableValue) {
           :key="option.value"
           :value="option.value"
         >
-          <Icon :icon="option.icon" />
           <span>{{ option.label }}</span>
         </DropdownMenuRadioItem>
       </DropdownMenuRadioGroup>

@@ -77,7 +77,10 @@
       "toggleMenu": "Toggle menu"
     },
     "pageTabs": "Page Tabs",
-    "pageTabsDescription": "Show opened pages in a tab bar above the content"
+    "pageTabsDescription": "Show opened pages in a tab bar above the content",
+    "copyJson": "Copy JSON",
+    "copyJsonSuccess": "Appearance config copied to clipboard",
+    "copyJsonHint": "Paste into public/appearance.json to use as the default config"
   },
   "pageTabs": {
     "list": "Opened pages",

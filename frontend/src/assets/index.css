@@ -142,6 +142,27 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Unified pointer cursor for all clickable controls */
+  button:not(:disabled),
+  a[href],
+  summary,
+  select:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  [role='menuitem']:not([aria-disabled='true']):not([data-disabled]),
+  [role='menuitemradio']:not([aria-disabled='true']):not([data-disabled]),
+  [role='menuitemcheckbox']:not([aria-disabled='true']):not([data-disabled]),
+  [role='option']:not([aria-disabled='true']):not([data-disabled]) {
+    cursor: pointer;
+  }
+  button:disabled,
+  [role='button'][aria-disabled='true'],
+  [role='menuitem'][data-disabled],
+  [role='menuitemradio'][data-disabled],
+  [role='menuitemcheckbox'][data-disabled],
+  [role='option'][data-disabled] {
+    cursor: not-allowed;
+  }
 }
 
 /* shimmer */

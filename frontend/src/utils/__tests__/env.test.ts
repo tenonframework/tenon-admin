@@ -173,12 +173,14 @@ describe('env module', () => {
     expect(env.VITE_SERVER_API_URL).toBe('')
     expect(env.VITE_SERVER_API_PREFIX).toBe('/api')
     expect(env.VITE_SERVER_API_TIMEOUT).toBe(5000)
+    expect(env.VITE_SHOW_THEME_CUSTOMIZER).toBe(true)
   })
 
   it('uses the parsed values when env is valid', async () => {
     vi.stubEnv('VITE_SERVER_API_URL', 'https://api.example.com')
     vi.stubEnv('VITE_SERVER_API_PREFIX', '/v1')
     vi.stubEnv('VITE_SERVER_API_TIMEOUT', '9000')
+    vi.stubEnv('VITE_SHOW_THEME_CUSTOMIZER', 'false')
 
     const { env, envError } = await import('@/utils/env')
 
@@ -187,6 +189,20 @@ describe('env module', () => {
       VITE_SERVER_API_URL: 'https://api.example.com',
       VITE_SERVER_API_PREFIX: '/v1',
       VITE_SERVER_API_TIMEOUT: 9000,
+      VITE_SHOW_THEME_CUSTOMIZER: false,
     })
+  })
+
+  it('rejects invalid VITE_SHOW_THEME_CUSTOMIZER values', () => {
+    const result = EnvSchema.safeParse({
+      VITE_SERVER_API_URL: 'https://api.example.com',
+      VITE_SERVER_API_PREFIX: '/v1',
+      VITE_SHOW_THEME_CUSTOMIZER: 'yes',
+    })
+
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.issues[0].path).toContain('VITE_SHOW_THEME_CUSTOMIZER')
+    }
   })
 })

@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/popover'
 import { useSidebarConfigStore } from '@/stores/sidebar-config'
 
+import CopyAppearanceConfig from './copy-appearance-config.vue'
 import CustomColor from './custom-color.vue'
 import CustomRadius from './custom-radius.vue'
 import CustomThemeTitle from './custom-theme-title.vue'
@@ -40,6 +41,7 @@ const { themePopoverOpen } = storeToRefs(useSidebarConfigStore())
       <ToggleColorMode />
       <MenuStyle />
       <TogglePageTabs />
+      <CopyAppearanceConfig />
     </PopoverContent>
   </Popover>
 </template>

@@ -15,7 +15,6 @@ export interface LocaleOption {
   label: string
   htmlLang: string
   dayjsLocale: string
-  icon: string
 }
 
 export const LOCALE_OPTIONS: readonly LocaleOption[] = [
@@ -24,14 +23,12 @@ export const LOCALE_OPTIONS: readonly LocaleOption[] = [
     label: 'English',
     htmlLang: 'en',
     dayjsLocale: 'en',
-    icon: 'flag:us-4x3',
   },
   {
     value: 'zh',
     label: '中文',
     htmlLang: 'zh-CN',
     dayjsLocale: 'zh-cn',
-    icon: 'flag:cn-4x3',
   },
 ] as const
 

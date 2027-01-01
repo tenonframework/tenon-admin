@@ -12,6 +12,7 @@ const FALLBACK_ENV: Env = {
   VITE_SERVER_API_URL: '',
   VITE_SERVER_API_PREFIX: '/api',
   VITE_SERVER_API_TIMEOUT: 5000,
+  VITE_SHOW_THEME_CUSTOMIZER: true,
 }
 
 const result = EnvSchema.safeParse(import.meta.env)

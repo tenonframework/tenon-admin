@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 
 import App from './App.vue'
+import { loadAppearanceConfig } from './config/appearance'
 import { setupPlugins } from './plugins'
 
 import '@/assets/index.css'
@@ -11,7 +12,9 @@ import 'vue-sonner/style.css' // vue sonner style
 
 import '@/utils/env'
 
-function bootstrap() {
+async function bootstrap() {
+  await loadAppearanceConfig()
+
   const app = createApp(App)
 
   setupPlugins(app)

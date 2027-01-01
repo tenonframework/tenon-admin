@@ -129,7 +129,10 @@ Frontend environment variables are in `frontend/.env` (template: `frontend/.env.
 VITE_SERVER_API_URL=http://127.0.0.1:8080
 VITE_SERVER_API_PREFIX=/api
 VITE_SERVER_API_TIMEOUT=10000
+VITE_SHOW_THEME_CUSTOMIZER=true
 ```
+
+Default appearance settings are loaded at startup from `frontend/public/appearance.json` (theme, radius, color mode, menu layout, navigation mode, page tabs). Browser-local preferences saved in `localStorage` take precedence over these defaults. Use **Copy JSON** at the bottom of the theme customizer to export the current configuration into `public/appearance.json`. Set `VITE_SHOW_THEME_CUSTOMIZER=false` to hide the customizer button in the header.
 
 ## API Overview
 

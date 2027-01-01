@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
+import { getAppearanceConfig } from '@/config/appearance'
+
 export interface PageTab {
   path: string
   title: string
@@ -19,7 +21,7 @@ export const usePageTabsStore = defineStore(
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem('page-tabs')
     }
-    const enabled = ref(true)
+    const enabled = ref(getAppearanceConfig().pageTabsEnabled)
     const tabs = ref<PageTab[]>([])
     const activePath = ref('')
     const refreshKey = ref(0)

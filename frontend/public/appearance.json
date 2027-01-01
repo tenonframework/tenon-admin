@@ -1,0 +1,8 @@
+{
+  "theme": "zinc",
+  "radius": 0.25,
+  "colorMode": "auto",
+  "layoutMode": "mixed-vertical",
+  "navigationMode": "collapsible",
+  "pageTabsEnabled": true
+}

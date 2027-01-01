@@ -5,6 +5,8 @@ import { MoonIcon, SunIcon, SunMoonIcon } from '@lucide/vue'
 import { useColorMode } from '@vueuse/core'
 import { computed } from 'vue'
 
+import { getAppearanceConfig } from '@/config/appearance'
+
 export interface ColorModeOption {
   value: BasicColorSchema
   labelKey: string
@@ -18,7 +20,7 @@ export const COLOR_MODE_OPTIONS: readonly ColorModeOption[] = [
 ]
 
 export function useColorModeConfig() {
-  const mode = useColorMode()
+  const mode = useColorMode({ initialValue: getAppearanceConfig().colorMode })
   const colorMode = mode.store
 
   const activeOption = computed<ColorModeOption>(() => {

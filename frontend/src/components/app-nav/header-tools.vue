@@ -9,6 +9,7 @@ import LanguageChange from '@/components/language-change.vue'
 import ToggleTheme from '@/components/toggle-theme.vue'
 import UserMenu from '@/components/user-menu.vue'
 import { useAuthStore } from '@/stores/auth'
+import { env } from '@/utils/env'
 
 const { profile } = storeToRefs(useAuthStore())
 
@@ -23,7 +24,7 @@ const currentUser = computed<User>(() => ({
   <div class="ml-auto flex items-center gap-2">
     <LanguageChange />
     <ToggleTheme />
-    <ThemePopover />
+    <ThemePopover v-if="env.VITE_SHOW_THEME_CUSTOMIZER" />
     <UserMenu :user="currentUser" />
   </div>
 </template>

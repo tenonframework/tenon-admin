@@ -158,5 +158,8 @@ router.replace('/errors/404')
 - `VITE_SERVER_API_URL`：后端服务地址。
 - `VITE_SERVER_API_PREFIX`：API 路径前缀，默认为 `/api`。
 - `VITE_SERVER_API_TIMEOUT`：请求超时时间，单位为毫秒，默认为 `5000`。
+- `VITE_SHOW_THEME_CUSTOMIZER`：是否显示右上角自定义外观按钮（`true`/`false`，默认为 `true`）。
+
+启动时优先读取 `public/appearance.json` 作为默认外观配置；浏览器 `localStorage` 中保存的个性化设置优先级更高。可通过外观弹窗底部的「复制 JSON」按钮导出当前配置。
 
 共享 ofetch 客户端位于 `src/lib/api-client.ts`，API 示例位于 `src/services/api/`。任务页面目前使用 `src/pages/tasks/data/tasks.json`，尚未接入任务 API 示例。

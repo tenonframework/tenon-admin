@@ -77,7 +77,10 @@
       "toggleMenu": "切换菜单"
     },
     "pageTabs": "标签页",
-    "pageTabsDescription": "在页面上方显示已打开的标签页"
+    "pageTabsDescription": "在页面上方显示已打开的标签页",
+    "copyJson": "复制 JSON",
+    "copyJsonSuccess": "外观配置已复制到剪贴板",
+    "copyJsonHint": "粘贴到 public/appearance.json 可作为默认配置"
   },
   "pageTabs": {
     "list": "已打开页面",
