@@ -1,7 +1,7 @@
 app:
   name: tenon-admin
   port: 8080
-  env: dev
+  env: h2
   biz-threads: 50
   virtual-threads: false
   shutdown:
